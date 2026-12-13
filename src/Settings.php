@@ -7,6 +7,8 @@ require_once 'Helpers.php';
 class Settings
 {
 
+    const DONATE_URL = 'https://bmltproject.org/donate/';
+
     private $helper;
     public $optionsName = 'list_locations_options';
     public $options = [];
@@ -29,6 +31,9 @@ class Settings
         );
 
         add_filter('plugin_action_links_' . $baseFile, [$this, 'filterPluginActions'], 10, 2);
+        add_filter('plugin_row_meta', function ($links, $file) use ($baseFile) {
+            return $file === $baseFile ? $this->filterPluginRowMeta($links) : $links;
+        }, 10, 2);
     }
 
     public function adminOptionsPage()
@@ -171,6 +176,13 @@ class Settings
         ?>
         <div class="wrap">
             <h2>List Locations BMLT</h2>
+            <div class="card">
+                <h2><?php esc_html_e('Support the BMLT Project', 'list-locations-bmlt'); ?></h2>
+                <p><?php esc_html_e('List Locations BMLT is built and maintained by volunteers. Your donations help cover hosting, content delivery, and the other services that keep BMLT tools free for the fellowship.', 'list-locations-bmlt'); ?></p>
+                <p>
+                    <a href="<?php echo esc_url(self::DONATE_URL); ?>" target="_blank" rel="noopener noreferrer" class="button button-primary"><?php esc_html_e('Donate', 'list-locations-bmlt'); ?></a>
+                </p>
+            </div>
             <form style="display:inline!important;" method="POST" id="list_locations_options" name="list_locations_options">
                 <?php wp_nonce_field('listlocationsupdate-options'); ?>
 
@@ -299,6 +311,12 @@ class Settings
         $settings_link = '<a href="options-general.php?page=list-locations-plugin">Settings</a>';
         array_unshift($links, $settings_link);
         // before other links
+        return $links;
+    }
+
+    public function filterPluginRowMeta(array $links): array
+    {
+        $links[] = '<a href="' . esc_url(self::DONATE_URL) . '" target="_blank" rel="noopener noreferrer">' . esc_html__('Donate', 'list-locations-bmlt') . '</a>';
         return $links;
     }
 

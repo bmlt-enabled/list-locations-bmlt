@@ -82,7 +82,7 @@ class Helpers
     }
 
 
-    public function getListResults(string $root_server, string $services, bool $recursive, string $customQuery = null): array
+    public function getListResults(string $root_server, string $services, bool $recursive, ?string $customQuery = null): array
     {
         if ($customQuery) {
             parse_str($customQuery, $queryParams);
@@ -119,7 +119,7 @@ class Helpers
         return $this->getRemoteResponse($root_server, $queryParams, 'GetSearchResults', true, true);
     }
 
-    public function getList(string $root_server, bool $recursive, string $dataFieldKey, string $services = null, string $customQuery = null): array
+    public function getList(string $root_server, bool $recursive, string $dataFieldKey, ?string $services = null, ?string $customQuery = null): array
     {
         if ($customQuery) {
             parse_str($customQuery, $queryParams);
