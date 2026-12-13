@@ -21,6 +21,10 @@ $(VENDOR_AUTOLOAD):
 .PHONY: composer
 composer: $(VENDOR_AUTOLOAD) ## Runs composer install
 
+.PHONY: dev
+dev:  ## Docker up
+	docker-compose up
+coo
 .PHONY: lint
 lint: composer ## PHP Lint
 	vendor/squizlabs/php_codesniffer/bin/phpcs
