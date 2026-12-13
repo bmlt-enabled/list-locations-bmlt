@@ -1,5 +1,5 @@
 COMMIT := $(shell git rev-parse --short=8 HEAD)
-ZIP_FILENAME := $(or $(ZIP_FILENAME), $(shell echo "$${PWD\#\#*/}.zip"))
+ZIP_FILENAME := $(or $(ZIP_FILENAME), $(notdir $(CURDIR)).zip)
 BUILD_DIR := $(or $(BUILD_DIR),"build")
 VENDOR_AUTOLOAD := vendor/autoload.php
 
@@ -24,7 +24,7 @@ composer: $(VENDOR_AUTOLOAD) ## Runs composer install
 .PHONY: dev
 dev:  ## Docker up
 	docker-compose up
-coo
+
 .PHONY: lint
 lint: composer ## PHP Lint
 	vendor/squizlabs/php_codesniffer/bin/phpcs
