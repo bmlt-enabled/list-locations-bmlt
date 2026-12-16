@@ -6,7 +6,7 @@ Plugin URI: https://wordpress.org/plugins/list-locations-bmlt/
 Tags: bmlt, basic meeting list toolbox, List Locations, List Locations bmlt, narcotics anonymous, na
 Requires PHP: 8.0
 Tested up to: 7.1
-Stable tag: 2.6.2
+Stable tag: 2.7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,13 +16,13 @@ List Locations BMLT is a plugin that returns all unique towns or counties from y
 
 SHORTCODE
 Basic: [list_locations]
-Attributes: root_server, services, recursive, state, delimiter, list, state_skip, city_skip
+Attributes: root_server, services, recursive, state, delimiter, list, state_skip, city_skip, skip_virtual, custom_query
 
 -- Shortcode parameters can be combined
 
 TABLE SHORTCODE
 Basic: [list_locations_table]
-Attributes: root_server, services, recursive, custom_query
+Attributes: root_server, services, recursive, skip_virtual, custom_query
 
 == Usage ==
 
@@ -41,6 +41,9 @@ Ex. [list_locations root_server=&quot;https://www.domain.org/main_server&quot; s
 
 **City Skip** To skip the inclusion of a city add city_skip=&quot;Indianapolis&quot;. This can be useful when mentioning a city out of order or in a different part of the text.
 Ex. [list_locations root_server=&quot;https://www.domain.org/main_server&quot; services=&quot;50&quot; state=&quot;1&quot; city_skip=&quot;Indianapolis&quot;]
+
+**Skip Virtual:** to leave out the locations of virtual meetings add skip_virtual=&quot;1&quot;. Hybrid meetings are still included. This can be useful when a virtual meeting lists a town outside of its area. A `venue_types` filter in custom_query takes precedence.
+Ex. [list_locations root_server=&quot;https://www.domain.org/main_server&quot; services=&quot;50&quot; skip_virtual=&quot;1&quot;]
 
 **Services:** to add multiple service bodies just seperate by a comma.
 Ex. [list_locations root_server=&quot;https://www.domain.org/main_server&quot; services=&quot;50,37,26&quot;]
@@ -65,6 +68,9 @@ Ex. [list_locations_table services=&quot;50,37,26&quot;]
 
 **Recursive:** add recursive=&quot;1&quot; to also show every service body below the ones in services. Each one gets a row of its own with its own name, website, helpline and towns.
 Ex. [list_locations_table services=&quot;50&quot; recursive=&quot;1&quot;]
+
+**Skip Virtual:** add skip_virtual=&quot;1&quot; to leave out the towns of virtual meetings.
+Ex. [list_locations_table services=&quot;50&quot; skip_virtual=&quot;1&quot;]
 
 **custom_query** adds filters to the search, for ex by format `&formats=54`. The service bodies searched and the fields returned are always those of the table.
 
@@ -98,6 +104,10 @@ This section describes how to install the plugin and get it working.
 1. screenshot-1.png
 
 == Changelog ==
+
+= 2.7.0 =
+
+* Added the skip_virtual attribute and setting to leave out the locations of virtual meetings. Off by default.
 
 = 2.6.2 =
 

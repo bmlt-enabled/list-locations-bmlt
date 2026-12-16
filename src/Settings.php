@@ -59,6 +59,7 @@ class Settings
         $this->options['list_select'] = isset($_POST['list_select']) ? sanitize_text_field($_POST['list_select']) : '';
         $this->options['state_skip_dropdown'] = isset($_POST['state_skip_dropdown']) ? sanitize_text_field($_POST['state_skip_dropdown']) : '';
         $this->options['city_skip_dropdown'] = isset($_POST['city_skip_dropdown']) ? sanitize_text_field($_POST['city_skip_dropdown']) : '';
+        $this->options['skip_virtual'] = isset($_POST['skip_virtual']) ? sanitize_text_field($_POST['skip_virtual']) : '';
         $this->options['custom_query'] = isset($_POST['custom_query']) ? sanitize_text_field($_POST['custom_query']) : '';
         $this->options['template'] = isset($_POST['template']) ? $this->helper->customSanitizeTextField($_POST['template']) : '';
         $this->saveAdminOptions();
@@ -241,6 +242,11 @@ class Settings
                                 <?php echo $this->getCitySkipDropdownOptions(); ?>
                             </select>
                         </li>
+                        <!-- Skip Virtual Meetings -->
+                        <li>
+                            <input type="checkbox" id="skip_virtual" name="skip_virtual" value="1" <?php echo (($this->options['skip_virtual'] ?? '0') == "1" ? "checked" : "") ?>/>
+                            <label for="skip_virtual">Skip Virtual Meetings (hybrid meetings are still included)</label>
+                        </li>
                         <!-- List Type Dropdown -->
                         <li>
                             <label for="list_select">List Type: </label>
@@ -333,6 +339,7 @@ class Settings
                 'list_select'           => 'town',
                 'state_skip_dropdown'   => '',
                 'city_skip_dropdown'    => '',
+                'skip_virtual'          => '0',
                 'custom_query'          => '',
                 'template'              => ''
             );

@@ -51,6 +51,7 @@ class Table
             'root_server' => $this->settings->options['root_server'] ?? '',
             'services' => $this->settings->options['service_bodies'] ?? '',
             'recursive' => $this->settings->options['recursive'] ?? '0',
+            'skip_virtual' => $this->settings->options['skip_virtual'] ?? '0',
             'custom_query' => $this->settings->options['custom_query'] ?? '',
         ], $atts, 'list_locations_table');
 
@@ -100,6 +101,9 @@ class Table
             'recursive' => 0,
             'data_field_key' => self::FIELDS,
         ]);
+        if ($args['skip_virtual'] == '1') {
+            $queryParams = Helpers::excludeVirtual($queryParams);
+        }
         $response = $this->helper->getMeetings($rootServer, $queryParams);
         if ($response['status'] === 'error') {
             return $this->error($response['message']);

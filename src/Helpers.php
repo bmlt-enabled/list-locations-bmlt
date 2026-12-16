@@ -25,6 +25,11 @@ class Helpers
      */
     const CACHE_VERSION_OPTION = 'list_locations_cache_version';
 
+    /**
+     * BMLT venue type of virtual meetings (1 is in-person, 3 is hybrid).
+     */
+    const VENUE_TYPE_VIRTUAL = 2;
+
     public static function arraySafeGet(array $array, $key, $default = null)
     {
         return $array[$key] ?? $default;
@@ -82,7 +87,7 @@ class Helpers
     }
 
 
-    public function getListResults(string $root_server, string $services, bool $recursive, ?string $customQuery = null): array
+    public function getListResults(string $root_server, string $services, bool $recursive, ?string $customQuery = null, bool $skipVirtual = false): array
     {
         if ($customQuery) {
             parse_str($customQuery, $queryParams);
@@ -94,6 +99,10 @@ class Helpers
             ];
         }
 
+        if ($skipVirtual) {
+            $queryParams = self::excludeVirtual($queryParams);
+        }
+
         $response = $this->getRemoteResponse($root_server, $queryParams);
 
         if ($response['status'] === 'error') {
@@ -101,6 +110,14 @@ class Helpers
         } else {
             return $response['data'];
         }
+    }
+
+    /**
+     * Leave virtual meetings out of a search; hybrid meetings stay. A venue_types filter already in the query wins.
+     */
+    public static function excludeVirtual(array $queryParams): array
+    {
+        return $queryParams + ['venue_types' => '-' . self::VENUE_TYPE_VIRTUAL];
     }
 
     /**

@@ -28,7 +28,7 @@ class Shortcode
             return '<p><strong>List Locations Error: Services missing. Please verify you have entered a service body id using the \'services\' shortcode attribute</strong></p>';
         }
 
-        $listResults = $this->helper->getListResults($args['root_server'], $args['services'], $args['recursive'], $args['custom_query']);
+        $listResults = $this->helper->getListResults($args['root_server'], $args['services'], $args['recursive'], $args['custom_query'], $args['skip_virtual'] == '1');
         $uniqueResults = $this->getUniqueResults($args, $listResults);
         asort($uniqueResults);
         $delimiter = $args['template'] ? '' : html_entity_decode($args['delimiter']);
@@ -47,6 +47,7 @@ class Shortcode
             'list' => $this->settings->options['list_select'],
             'state_skip' => $this->settings->options['state_skip_dropdown'],
             'city_skip' => $this->settings->options['city_skip_dropdown'],
+            'skip_virtual' => $this->settings->options['skip_virtual'] ?? '0',
             'custom_query' => $this->settings->options['custom_query'] ?? '',
             'template' => $this->settings->options['template'] ?? ''
         ];
